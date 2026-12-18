@@ -9,11 +9,6 @@ public static class MessageDialogs
         MessageBox.Show(owner, message, "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 
-    public static void ShowOperationError(IWin32Window owner, string message)
-    {
-        MessageBox.Show(owner, message, "Ошибка операции", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-    }
-
     public static void ShowRowNotSelected(IWin32Window owner)
     {
         MessageBox.Show(
@@ -34,5 +29,25 @@ public static class MessageDialogs
             MessageBoxIcon.Question);
 
         return answer == DialogResult.Yes;
+    }
+
+    public static void ShowReportSaved(IWin32Window owner, string filePath)
+    {
+        MessageBox.Show(
+            owner,
+            $"Отчёт сохранён:{Environment.NewLine}{filePath}",
+            ApplicationTitle,
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);
+    }
+
+    public static void ShowReportError(IWin32Window owner, string message)
+    {
+        MessageBox.Show(
+            owner,
+            $"Не удалось сформировать отчёт.{Environment.NewLine}{message}",
+            "Ошибка формирования отчёта",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error);
     }
 }

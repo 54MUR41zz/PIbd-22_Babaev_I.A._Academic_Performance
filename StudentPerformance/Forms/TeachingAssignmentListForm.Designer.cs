@@ -26,6 +26,7 @@ partial class TeachingAssignmentListForm
         this.departmentColumn = new DataGridViewTextBoxColumn();
         this.subjectColumn = new DataGridViewTextBoxColumn();
         this.lessonTypesColumn = new DataGridViewTextBoxColumn();
+        this.assignedOnColumn = new DataGridViewTextBoxColumn();
         ((System.ComponentModel.ISupportInitialize)(this.assignmentsGridView)).BeginInit();
         this.SuspendLayout();
         //
@@ -42,7 +43,7 @@ partial class TeachingAssignmentListForm
         this.assignmentsGridView.RowHeadersVisible = false;
         this.assignmentsGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         this.assignmentsGridView.Size = new Size(776, 348);
-        this.assignmentsGridView.Columns.AddRange(new DataGridViewColumn[] { this.teacherColumn, this.departmentColumn, this.subjectColumn, this.lessonTypesColumn });
+        this.assignmentsGridView.Columns.AddRange(new DataGridViewColumn[] { this.teacherColumn, this.departmentColumn, this.subjectColumn, this.lessonTypesColumn, this.assignedOnColumn });
         this.assignmentsGridView.Name = "assignmentsGridView";
         this.assignmentsGridView.TabIndex = 0;
         //
@@ -92,6 +93,12 @@ partial class TeachingAssignmentListForm
         this.lessonTypesColumn.Name = "lessonTypesColumn";
         this.lessonTypesColumn.ReadOnly = true;
         //
+        // assignedOnColumn
+        //
+        this.assignedOnColumn.HeaderText = "Дата допуска";
+        this.assignedOnColumn.Name = "assignedOnColumn";
+        this.assignedOnColumn.ReadOnly = true;
+        //
         // TeachingAssignmentListForm
         //
         this.AutoScaleDimensions = new SizeF(7F, 15F);
@@ -119,4 +126,5 @@ partial class TeachingAssignmentListForm
     private DataGridViewTextBoxColumn departmentColumn;
     private DataGridViewTextBoxColumn subjectColumn;
     private DataGridViewTextBoxColumn lessonTypesColumn;
+    private DataGridViewTextBoxColumn assignedOnColumn;
 }

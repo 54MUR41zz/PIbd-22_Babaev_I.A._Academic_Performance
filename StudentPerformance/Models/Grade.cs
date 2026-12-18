@@ -1,21 +1,13 @@
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 using StudentPerformance.Enums;
 using StudentPerformance.Validation;
 
 namespace StudentPerformance.Models;
 
-[Table("grades")]
 public sealed class Grade
 {
     private const int MinMark = 0;
     private const int MaxMark = 100;
     private static readonly DateTime MinExamDate = new(2000, 1, 1);
-
-    private Grade()
-    {
-        Semester = string.Empty;
-    }
 
     private Grade(
         int id,
@@ -39,47 +31,23 @@ public sealed class Grade
         Mark = mark;
     }
 
-    [Key]
-    [Column("id")]
     public int Id { get; private set; }
 
-    [Column("student_id")]
     public int StudentId { get; private set; }
 
-    [Column("teacher_id")]
     public int TeacherId { get; private set; }
 
-    [Column("department_id")]
     public int DepartmentId { get; private set; }
 
-    [Column("subject_id")]
     public int SubjectId { get; private set; }
 
-    [Required]
-    [MaxLength(50)]
-    [Column("semester")]
     public string Semester { get; private set; }
 
-    [Column("assessment_type")]
     public AssessmentType AssessmentType { get; private set; }
 
-    [Column("exam_date", TypeName = "date")]
     public DateTime ExamDate { get; private set; }
 
-    [Column("mark")]
     public int Mark { get; private set; }
-
-    [ForeignKey(nameof(StudentId))]
-    public Student? Student { get; private set; }
-
-    [ForeignKey(nameof(TeacherId))]
-    public Teacher? Teacher { get; private set; }
-
-    [ForeignKey(nameof(DepartmentId))]
-    public Department? Department { get; private set; }
-
-    [ForeignKey(nameof(SubjectId))]
-    public Subject? Subject { get; private set; }
 
     public static Grade Create(
         int id,

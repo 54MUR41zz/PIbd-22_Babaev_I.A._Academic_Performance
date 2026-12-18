@@ -71,15 +71,8 @@ public partial class SubjectListForm : Form
 
         if (MessageDialogs.ConfirmDeletion(this, selectedSubject.Name))
         {
-            try
-            {
-                subjectRepository.Delete(selectedSubject.Id);
-                LoadSubjects();
-            }
-            catch (InvalidOperationException exception)
-            {
-                MessageDialogs.ShowOperationError(this, exception.Message);
-            }
+            subjectRepository.Delete(selectedSubject.Id);
+            LoadSubjects();
         }
     }
 

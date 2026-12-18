@@ -64,7 +64,8 @@ public partial class TeachingAssignmentAddForm : Form
                 Guard.NotNull(selectedTeacher, "Преподаватель").Id,
                 Guard.NotNull(selectedDepartment, "Кафедра").Id,
                 Guard.NotNull(selectedSubject, "Дисциплина").Id,
-                GetSelectedLessonTypes());
+                GetSelectedLessonTypes(),
+                assignedOnPicker.Value.Date);
 
             if (assignmentRepository.Exists(assignment.TeacherId, assignment.DepartmentId, assignment.SubjectId))
             {

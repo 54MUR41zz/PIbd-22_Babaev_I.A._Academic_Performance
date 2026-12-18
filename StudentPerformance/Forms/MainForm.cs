@@ -7,13 +7,19 @@ public partial class MainForm : Form
     private readonly Func<TeacherListForm> teacherListFormFactory;
     private readonly Func<TeachingAssignmentListForm> teachingAssignmentListFormFactory;
     private readonly Func<GradeListForm> gradeListFormFactory;
+    private readonly Func<ReferencesReportForm> referencesReportFormFactory;
+    private readonly Func<OperationsReportForm> operationsReportFormFactory;
+    private readonly Func<GradesChartReportForm> gradesChartReportFormFactory;
 
     public MainForm(
         Func<DepartmentListForm> departmentListFormFactory,
         Func<SubjectListForm> subjectListFormFactory,
         Func<TeacherListForm> teacherListFormFactory,
         Func<TeachingAssignmentListForm> teachingAssignmentListFormFactory,
-        Func<GradeListForm> gradeListFormFactory)
+        Func<GradeListForm> gradeListFormFactory,
+        Func<ReferencesReportForm> referencesReportFormFactory,
+        Func<OperationsReportForm> operationsReportFormFactory,
+        Func<GradesChartReportForm> gradesChartReportFormFactory)
     {
         InitializeComponent();
         this.departmentListFormFactory = departmentListFormFactory;
@@ -21,36 +27,54 @@ public partial class MainForm : Form
         this.teacherListFormFactory = teacherListFormFactory;
         this.teachingAssignmentListFormFactory = teachingAssignmentListFormFactory;
         this.gradeListFormFactory = gradeListFormFactory;
+        this.referencesReportFormFactory = referencesReportFormFactory;
+        this.operationsReportFormFactory = operationsReportFormFactory;
+        this.gradesChartReportFormFactory = gradesChartReportFormFactory;
     }
 
-    private void ShowListForm<TForm>(Func<TForm> formFactory) where TForm : Form
+    private void ShowDialogForm<TForm>(Func<TForm> formFactory) where TForm : Form
     {
-        using TForm listForm = formFactory();
-        listForm.ShowDialog(this);
+        using TForm dialogForm = formFactory();
+        dialogForm.ShowDialog(this);
     }
 
     private void departmentsMenuItem_Click(object? sender, EventArgs e)
     {
-        ShowListForm(departmentListFormFactory);
+        ShowDialogForm(departmentListFormFactory);
     }
 
     private void subjectsMenuItem_Click(object? sender, EventArgs e)
     {
-        ShowListForm(subjectListFormFactory);
+        ShowDialogForm(subjectListFormFactory);
     }
 
     private void teachersMenuItem_Click(object? sender, EventArgs e)
     {
-        ShowListForm(teacherListFormFactory);
+        ShowDialogForm(teacherListFormFactory);
     }
 
     private void teachingAssignmentsMenuItem_Click(object? sender, EventArgs e)
     {
-        ShowListForm(teachingAssignmentListFormFactory);
+        ShowDialogForm(teachingAssignmentListFormFactory);
     }
 
     private void gradesMenuItem_Click(object? sender, EventArgs e)
     {
-        ShowListForm(gradeListFormFactory);
+        ShowDialogForm(gradeListFormFactory);
+    }
+
+    private void referencesReportMenuItem_Click(object? sender, EventArgs e)
+    {
+        ShowDialogForm(referencesReportFormFactory);
+    }
+
+    private void operationsReportMenuItem_Click(object? sender, EventArgs e)
+    {
+        ShowDialogForm(operationsReportFormFactory);
+    }
+
+    private void gradesChartReportMenuItem_Click(object? sender, EventArgs e)
+    {
+        ShowDialogForm(gradesChartReportFormFactory);
     }
 }
