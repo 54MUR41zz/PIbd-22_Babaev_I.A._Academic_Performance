@@ -28,6 +28,9 @@ partial class MainForm
         this.teachingAssignmentsMenuItem = new ToolStripMenuItem();
         this.gradesMenuItem = new ToolStripMenuItem();
         this.reportsMenuItem = new ToolStripMenuItem();
+        this.referencesReportMenuItem = new ToolStripMenuItem();
+        this.operationsReportMenuItem = new ToolStripMenuItem();
+        this.gradesChartReportMenuItem = new ToolStripMenuItem();
         this.welcomeLabel = new Label();
         this.mainMenuStrip.SuspendLayout();
         this.SuspendLayout();
@@ -84,8 +87,27 @@ partial class MainForm
         //
         // reportsMenuItem
         //
+        this.reportsMenuItem.DropDownItems.AddRange(new ToolStripItem[] { this.referencesReportMenuItem, this.operationsReportMenuItem, this.gradesChartReportMenuItem });
         this.reportsMenuItem.Name = "reportsMenuItem";
         this.reportsMenuItem.Text = "Отчёты";
+        //
+        // referencesReportMenuItem
+        //
+        this.referencesReportMenuItem.Name = "referencesReportMenuItem";
+        this.referencesReportMenuItem.Text = "Справочники (Word)";
+        this.referencesReportMenuItem.Click += new EventHandler(this.referencesReportMenuItem_Click);
+        //
+        // operationsReportMenuItem
+        //
+        this.operationsReportMenuItem.Name = "operationsReportMenuItem";
+        this.operationsReportMenuItem.Text = "Операции преподавателя (Excel)";
+        this.operationsReportMenuItem.Click += new EventHandler(this.operationsReportMenuItem_Click);
+        //
+        // gradesChartReportMenuItem
+        //
+        this.gradesChartReportMenuItem.Name = "gradesChartReportMenuItem";
+        this.gradesChartReportMenuItem.Text = "Распределение оценок (PDF)";
+        this.gradesChartReportMenuItem.Click += new EventHandler(this.gradesChartReportMenuItem_Click);
         //
         // welcomeLabel
         //
@@ -127,5 +149,8 @@ partial class MainForm
     private ToolStripMenuItem teachingAssignmentsMenuItem;
     private ToolStripMenuItem gradesMenuItem;
     private ToolStripMenuItem reportsMenuItem;
+    private ToolStripMenuItem referencesReportMenuItem;
+    private ToolStripMenuItem operationsReportMenuItem;
+    private ToolStripMenuItem gradesChartReportMenuItem;
     private Label welcomeLabel;
 }

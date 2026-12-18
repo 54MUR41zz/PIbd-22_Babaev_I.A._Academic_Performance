@@ -1,11 +1,9 @@
 using Autofac;
-using Microsoft.Extensions.Logging;
 using Serilog;
-using Serilog.Extensions.Logging;
-using StudentPerformance.Data;
 using StudentPerformance.Forms;
-using StudentPerformance.Repositories.Implementations;
+using StudentPerformance.Reports;
 using StudentPerformance.Repositories.Interfaces;
+using StudentPerformance.Repositories.Stubs;
 
 namespace StudentPerformance.Infrastructure;
 
@@ -17,29 +15,29 @@ public static class ContainerConfig
 
         #region Logging
 
-        builder.RegisterInstance(new SerilogLoggerFactory(Log.Logger, dispose: false)).As<ILoggerFactory>();
-        builder.RegisterGeneric(typeof(Logger<>)).As(typeof(ILogger<>)).SingleInstance();
-
-        #endregion
-
-        #region Data
-
-        builder.RegisterType<DataContext>().AsSelf().InstancePerLifetimeScope();
-        builder.RegisterType<DatabaseSeeder>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterInstance(LoggerConfig.Create()).As<ILogger>().SingleInstance();
 
         #endregion
 
         #region Repositories
 
-        builder.RegisterType<DeaneryRepository>().As<IDeaneryRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<StudyStreamRepository>().As<IStudyStreamRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<StudentGroupRepository>().As<IStudentGroupRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<StudentRepository>().As<IStudentRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<DepartmentRepository>().As<IDepartmentRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<SubjectRepository>().As<ISubjectRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<TeacherRepository>().As<ITeacherRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<TeachingAssignmentRepository>().As<ITeachingAssignmentRepository>().InstancePerLifetimeScope();
-        builder.RegisterType<GradeRepository>().As<IGradeRepository>().InstancePerLifetimeScope();
+        builder.RegisterType<DeaneryRepositoryStub>().As<IDeaneryRepository>().SingleInstance();
+        builder.RegisterType<StudyStreamRepositoryStub>().As<IStudyStreamRepository>().SingleInstance();
+        builder.RegisterType<StudentGroupRepositoryStub>().As<IStudentGroupRepository>().SingleInstance();
+        builder.RegisterType<StudentRepositoryStub>().As<IStudentRepository>().SingleInstance();
+        builder.RegisterType<DepartmentRepositoryStub>().As<IDepartmentRepository>().SingleInstance();
+        builder.RegisterType<SubjectRepositoryStub>().As<ISubjectRepository>().SingleInstance();
+        builder.RegisterType<TeacherRepositoryStub>().As<ITeacherRepository>().SingleInstance();
+        builder.RegisterType<TeachingAssignmentRepositoryStub>().As<ITeachingAssignmentRepository>().SingleInstance();
+        builder.RegisterType<GradeRepositoryStub>().As<IGradeRepository>().SingleInstance();
+
+        #endregion
+
+        #region Reports
+
+        builder.RegisterType<ReferencesWordReport>();
+        builder.RegisterType<OperationsExcelReport>();
+        builder.RegisterType<GradesPieChartPdfReport>();
 
         #endregion
 
@@ -51,6 +49,9 @@ public static class ContainerConfig
         builder.RegisterType<TeacherListForm>().ExternallyOwned();
         builder.RegisterType<TeachingAssignmentListForm>().ExternallyOwned();
         builder.RegisterType<GradeListForm>().ExternallyOwned();
+        builder.RegisterType<ReferencesReportForm>().ExternallyOwned();
+        builder.RegisterType<OperationsReportForm>().ExternallyOwned();
+        builder.RegisterType<GradesChartReportForm>().ExternallyOwned();
 
         #endregion
 

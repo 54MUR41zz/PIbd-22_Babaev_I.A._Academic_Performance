@@ -41,7 +41,8 @@ public partial class TeachingAssignmentListForm : Form
                 NameLookup.Find(teacherNames, assignment.TeacherId),
                 NameLookup.Find(departmentNames, assignment.DepartmentId),
                 NameLookup.Find(subjectNames, assignment.SubjectId),
-                EnumDescriptionProvider.GetDescription(assignment.LessonTypes));
+                EnumDescriptionProvider.GetDescription(assignment.LessonTypes),
+                assignment.AssignedOn.ToString("dd.MM.yyyy"));
         }
     }
 

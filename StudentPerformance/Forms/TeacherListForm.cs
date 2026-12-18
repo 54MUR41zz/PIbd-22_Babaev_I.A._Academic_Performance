@@ -71,15 +71,8 @@ public partial class TeacherListForm : Form
 
         if (MessageDialogs.ConfirmDeletion(this, selectedTeacher.FullName))
         {
-            try
-            {
-                teacherRepository.Delete(selectedTeacher.Id);
-                LoadTeachers();
-            }
-            catch (InvalidOperationException exception)
-            {
-                MessageDialogs.ShowOperationError(this, exception.Message);
-            }
+            teacherRepository.Delete(selectedTeacher.Id);
+            LoadTeachers();
         }
     }
 

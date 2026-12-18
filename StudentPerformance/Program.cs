@@ -1,6 +1,5 @@
 using Autofac;
 using Serilog;
-using StudentPerformance.Data;
 using StudentPerformance.Forms;
 using StudentPerformance.Infrastructure;
 
@@ -11,28 +10,12 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        Log.Logger = new LoggerConfiguration()
-            .ReadFrom.Configuration(AppConfiguration.Root)
-            .CreateLogger();
+        ApplicationConfiguration.Initialize();
+        using IContainer container = ContainerConfig.Build();
+        ILogger logger = container.Resolve<ILogger>();
 
-        try
-        {
-            Log.Information("Приложение запущено");
-
-            ApplicationConfiguration.Initialize();
-            using IContainer container = ContainerConfig.Build();
-            container.Resolve<DatabaseSeeder>().Seed();
-            Application.Run(container.Resolve<MainForm>());
-        }
-        catch (Exception exception)
-        {
-            Log.Fatal(exception, "Приложение аварийно завершено");
-            throw;
-        }
-        finally
-        {
-            Log.Information("Приложение остановлено");
-            Log.CloseAndFlush();
-        }
+        logger.Information("Приложение запущено");
+        Application.Run(container.Resolve<MainForm>());
+        logger.Information("Приложение завершено");
     }
 }
